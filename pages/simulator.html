@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>검키우기 시뮬레이션</title>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="page-wrap">
+    <div class="page-header">
+        <h1>검 강화 시뮬레이터</h1>
+        <a class="header-home-btn" href="../index.html">← 메인으로 돌아가기</a>
+    </div>
+
+    <div class="sim-layout">
+        <section class="panel simulator-panel">
+            <h2>시뮬레이터</h2>
+
+            <div class="form-grid">
+                <label for="tries">총 시도 횟수</label>
+                <input id="tries" type="number" min="1" max="1000000000" value="100000">
+
+                <label for="targetLevel">목표 강화수</label>
+                <input id="targetLevel" type="number" min="1" max="20" value="20">
+            </div>
+
+            <div class="check-row">
+                <label class="checkbox-label">
+                    <input type="checkbox" id="targetMode">
+                    타겟 모드
+                </label>
+                <input id="targetFraction" type="text" placeholder="예: 12/115">
+            </div>
+
+            <div class="check-row single-check-row">
+                <label class="checkbox-label">
+                    <input type="checkbox" id="sellMode">
+                    판매 모드
+                </label>
+            </div>
+
+            <button type="button" onclick="runSim()">시뮬레이션 시작</button>
+        </section>
+
+        <section class="panel result-panel">
+            <h2>시뮬레이션 결과</h2>
+            <div id="result" class="result-placeholder">왼쪽에서 조건을 설정하고 시뮬레이션을 실행해보세요!</div>
+        </section>
+
+        <section class="panel destroy-panel">
+            <h2>파괴 통계</h2>
+            <div id="destroyTable" class="result-placeholder">실행 후 여기에 파괴된 강화수별 횟수가 표시됩니다.</div>
+        </section>
+    </div>
+</div>
+
+<script src="../js/simulator.js"></script>
+</body>
+</html>

@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>판매작 A to Z</title>
+    <link rel="stylesheet" href="../style.css">
+    <style>
+        .content-panel {
+            max-width: 1180px;
+            margin: 0 auto;
+        }
+
+        .content-panel + .content-panel {
+            margin-top: 28px;
+        }
+
+        .content-box {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 16px;
+            padding: 20px;
+            backdrop-filter: blur(6px);
+            line-height: 1.62;
+        }
+
+        .content-box h2,
+        .content-box h3 {
+            margin-top: 0;
+        }
+
+        .section-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .section-head-left {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .section-head-left h2 {
+            font-size: 23px;
+            margin: 0;
+        }
+
+        .info-btn {
+            width: 32px;
+            height: 32px;
+            border: none;
+            border-radius: 999px;
+            cursor: pointer;
+            font-size: 17px;
+            font-weight: 700;
+            color: #0f172a;
+            background: #f8fafc;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+            transition: transform 0.15s ease, opacity 0.15s ease;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            line-height: 1;
+        }
+
+        .info-btn:hover {
+            transform: translateY(-1px);
+            opacity: 0.92;
+        }
+
+        .description-note {
+            margin: 0 0 14px 0;
+            color: rgba(255, 255, 255, 0.88);
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+            margin-bottom: 16px;
+        }
+
+        .summary-card {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 14px;
+            padding: 14px 16px;
+        }
+
+        .summary-card h3 {
+            margin: 0 0 6px 0;
+            font-size: 16px;
+        }
+
+        .summary-card p {
+            margin: 0;
+            color: rgba(255, 255, 255, 0.92);
+            font-size: 13px;
+            line-height: 1.55;
+        }
+
+        .recommend-box {
+            margin: 0 0 16px 0;
+            padding: 14px 16px;
+            border-radius: 14px;
+            background: rgba(255, 215, 0, 0.08);
+            border: 1px solid rgba(255, 215, 0, 0.28);
+        }
+
+        .recommend-box h3 {
+            margin: 0 0 8px 0;
+            font-size: 16px;
+            color: #ffe08a;
+        }
+
+        .recommend-box p {
+            margin: 4px 0;
+            color: rgba(255, 255, 255, 0.92);
+            font-size: 13px;
+            line-height: 1.55;
+        }
+
+        .tables-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 14px;
+        }
+
+        .table-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.11);
+            border-radius: 14px;
+            padding: 12px;
+            overflow: hidden;
+        }
+
+        .table-card h3 {
+            margin: 0 0 8px 0;
+            font-size: 17px;
+        }
+
+        .table-sub {
+            margin: 0 0 10px 0;
+            color: rgba(255, 255, 255, 0.78);
+            font-size: 12px;
+            line-height: 1.5;
+        }
+
+        .table-wrap {
+            overflow-x: auto;
+        }
+
+        table.profit-table,
+        table.capital-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 390px;
+        }
+
+        .profit-table th,
+        .profit-table td,
+        .capital-table th,
+        .capital-table td {
+            padding: 7px 9px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.10);
+            text-align: left;
+            white-space: nowrap;
+            font-size: 12px;
+        }
+
+        .profit-table th,
+        .capital-table th {
+            font-weight: 700;
+            color: rgba(255, 255, 255, 0.96);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .profit-table td,
+        .capital-table td {
+            color: rgba(255, 255, 255, 0.92);
+        }
+
+        .profit-table tbody tr:hover,
+        .capital-table tbody tr:hover {
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        .best-row {
+            background: rgba(255, 215, 0, 0.12);
+        }
+
+        .capital-section {
+            margin-top: 16px;
+            padding: 12px;
+            border-radius: 14px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .capital-section h3 {
+            margin: 0 0 8px 0;
+            font-size: 17px;
+        }
+
+        .capital-section p {
+            margin: 0 0 10px 0;
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 12px;
+            line-height: 1.55;
+        }
+
+
+
+        .highlight-range {
+            background: rgba(0, 255, 200, 0.12);
+            font-weight: 700;
+        }
+
+        .capital-highlight {
+            background: rgba(0, 255, 200, 0.12);
+            font-weight: 700;
+        }
+
+        .green-highlight {
+            background: rgba(0,255,120,0.18);
+        }
+
+        .blue-highlight {
+            background: rgba(80,140,255,0.18);
+        }
+
+        .red-highlight {
+            background: rgba(255,80,80,0.18);
+        }
+
+        .info-panel {
+            display: none;
+            margin-top: 20px;
+            padding: 20px;
+            border-radius: 14px;
+            background: rgba(15, 23, 42, 0.55);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .info-panel.show {
+            display: block;
+        }
+
+        .info-panel h3 {
+            margin-top: 0;
+            margin-bottom: 12px;
+        }
+
+        .info-panel h4 {
+            margin-top: 22px;
+            margin-bottom: 8px;
+        }
+
+        .info-panel p {
+            margin: 0 0 12px 0;
+            color: rgba(255, 255, 255, 0.92);
+        }
+
+        .info-panel ul {
+            margin: 0 0 10px 0;
+            padding-left: 20px;
+        }
+
+        .info-panel li {
+            margin-bottom: 6px;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .formula-box {
+            margin: 12px 0 16px 0;
+            padding: 14px 16px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.10);
+            font-family: "Consolas", "Menlo", monospace;
+            font-size: 14px;
+            line-height: 1.7;
+            white-space: pre-wrap;
+            word-break: keep-all;
+            color: rgba(255, 255, 255, 0.95);
+        }
+
+        .mini-note {
+            color: rgba(255, 255, 255, 0.76);
+            font-size: 14px;
+        }
+
+        @media (max-width: 980px) {
+            .summary-grid,
+            .tables-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .content-box {
+                padding: 16px;
+            }
+
+            .section-head-left h2 {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-wrap">
+        <div class="page-header">
+            <h1>판매작 A to Z</h1>
+            <a class="header-home-btn" href="../index.html">← 메인으로 돌아가기</a>
+        </div>
+
+        <section class="content-panel">
+            <div class="content-box">
+                <div class="section-head">
+                    <div class="section-head-left">
+                        <h2>시행횟수 1억회 기준 목표 강화수의 판매 순수익 값</h2>
+                        <button class="info-btn" id="toggleInfoBtn" type="button" aria-label="계산 방법 보기">?</button>
+                    </div>
+                </div>
+
+                <p class="description-note">
+                    아래 표는 판매 모드 ON 상태에서, 목표 강화수를 1강부터 20강까지 바꿔 가며 계산한
+                    <strong>총 순수익 기대값</strong>입니다.
+                    왼쪽은 일반 판매, 오른쪽은 히든 판매 기준입니다.
+                </p>
+
+                <div class="summary-grid">
+                    <div class="summary-card">
+                        <h3>일반 판매 최적 구간</h3>
+                        <p>
+                            1억회 기준 기대 총 순수익이 가장 높은 구간은 <strong>14강</strong>이며,
+                            기대 총 순수익은 <strong>234,682,237,205 원</strong>입니다. 일반 판매로도 수익이 나지만, 추천하지 않습니다.
+                        </p>
+                    </div>
+
+                    <div class="summary-card">
+                        <h3>히든 판매 최적 구간</h3>
+                        <p>
+                            타겟 확률 <strong>12/115</strong>(=히든작) 기준 1억회 기대 총 순수익이 가장 높은 구간은
+                            <strong>13강</strong>이며,
+                            기대 총 순수익은 <strong>358,702,871,810 원</strong>입니다.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="recommend-box">
+                    <h3>추천 구간: 히든 판매 11/12/13강</h3>
+                    <p>11강 히든 판매는 초기 자본금 필요가 상대적으로 적어, 히든판매 12/13강을 가기 위한 초기자본 마련할 때 이용하세요!</p>
+                    <p>12강 13강은 히든 판매 기준 기대 순수익 최대 구간입니다. 12는 상대적으로 필요 자본금이 13에 비해 적습니다. 12, 13의 수익 차이는 약 9%입니다.</p>
+                    <p>14~15강 대비 파괴 리스크가 상대적으로 덜하고, 초기 자본 대비 운영 안정성도 좋습니다.</p>
+                    <p>즉, 장기적으로 봤을 때 <strong>수익성과 안정성의 균형이 가장 좋은 추천 구간</strong>으로 볼 수 있습니다.</p>
+                </div>
+
+                <div class="tables-grid">
+                    <div class="table-card">
+                        <h3>일반 판매 순수익 표</h3>
+                        <p class="table-sub">조건: 판매모드 ON / 타겟모드 OFF / 시행횟수 100,000,000 회</p>
+
+                        <div class="table-wrap">
+                            <table class="profit-table">
+                                <thead>
+                                    <tr>
+                                        <th>목표 강화수</th>
+                                        <th>기대 총 순수익</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td>1강</td><td>0 원</td></tr>
+                                    <tr><td>2강</td><td>282,142,857 원</td></tr>
+                                    <tr><td>3강</td><td>877,493,613 원</td></tr>
+                                    <tr><td>4강</td><td>2,195,745,403 원</td></tr>
+                                    <tr><td>5강</td><td>12,052,946,475 원</td></tr>
+                                    <tr><td>6강</td><td>24,539,899,297 원</td></tr>
+                                    <tr><td>7강</td><td>23,748,812,113 원</td></tr>
+                                    <tr><td>8강</td><td>33,622,775,290 원</td></tr>
+                                    <tr><td>9강</td><td>58,976,882,886 원</td></tr>
+                                    <tr><td>10강</td><td>87,509,618,335 원</td></tr>
+                                    <tr><td>11강</td><td>119,896,369,560 원</td></tr>
+                                    <tr><td>12강</td><td>141,737,595,822 원</td></tr>
+                                    <tr><td>13강</td><td>177,011,495,671 원</td></tr>
+                                    <tr class="red-highlight"><td>14강</td><td>234,682,237,205 원</td></tr>
+                                    <tr><td>15강</td><td>166,417,065,828 원</td></tr>
+                                    <tr><td>16강</td><td>125,727,952,554 원</td></tr>
+                                    <tr><td>17강</td><td>118,210,418,565 원</td></tr>
+                                    <tr><td>18강</td><td>73,362,410,154 원</td></tr>
+                                    <tr><td>19강</td><td>80,909,245,543 원</td></tr>
+                                    <tr><td>20강</td><td>24,291,979,311 원</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="table-card">
+                        <h3>히든 판매 순수익 표</h3>
+                        <p class="table-sub">조건: 판매모드 ON / 타겟모드 ON / 타겟 확률 (12/115) / 시행횟수 100,000,000 회</p>
+
+                        <div class="table-wrap">
+                            <table class="profit-table">
+                                <thead>
+                                    <tr>
+                                        <th>목표 강화수</th>
+                                        <th>기대 총 순수익</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr><td>1강</td><td>422,608,696 원</td></tr>
+                                    <tr><td>2강</td><td>941,068,429 원</td></tr>
+                                    <tr><td>3강</td><td>1,870,169,839 원</td></tr>
+                                    <tr><td>4강</td><td>3,449,215,690 원</td></tr>
+                                    <tr><td>5강</td><td>8,860,142,429 원</td></tr>
+                                    <tr><td>6강</td><td>17,933,562,966 원</td></tr>
+                                    <tr><td>7강</td><td>33,543,182,040 원</td></tr>
+                                    <tr><td>8강</td><td>56,467,714,115 원</td></tr>
+                                    <tr><td>9강</td><td>98,852,945,434 원</td></tr>
+                                    <tr><td>10강</td><td>167,508,249,008 원</td></tr>
+                                    <tr class="green-highlight"><td>11강</td><td>257,845,840,421 원</td></tr>
+                                    <tr class="blue-highlight"><td>12강</td><td>324,670,199,798 원</td></tr>
+                                    <tr class="red-highlight"><td>13강</td><td>358,702,871,810 원</td></tr>
+                                    <tr><td>14강</td><td>345,002,935,108 원</td></tr>
+                                    <tr><td>15강</td><td>354,322,154,923 원</td></tr>
+                                    <tr><td>16강</td><td>322,345,487,955 원</td></tr>
+                                    <tr><td>17강</td><td>257,305,707,399 원</td></tr>
+                                    <tr><td>18강</td><td>210,862,881,291 원</td></tr>
+                                    <tr><td>19강</td><td>181,830,790,832 원</td></tr>
+                                    <tr><td>20강</td><td>88,062,483,966 원</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-panel" id="infoPanel">
+                    <h3>계산 방법 상세 설명</h3>
+                    <p>
+                        이 페이지의 순수익 값은 단순 랜덤 몇 번 돌린 평균이 아니라,
+                        강화 상태를 하나의 상태공간으로 보고 계산한
+                        <strong>마르코프 체인 기반 기대값</strong>입니다.
+                    </p>
+
+                    <h4>1. 왜 마르코프 체인인가?</h4>
+                    <p>
+                        강화 시스템은 현재 검이 몇 강인지에 따라 다음 결과가 정해집니다.
+                        즉, 다음 상태는 오직 현재 상태에만 의존하고, 이전 경로 전체를 다 들고 다닐 필요가 없습니다.
+                        이런 구조는 마르코프 체인으로 표현하기 좋습니다.
+                    </p>
+
+                    <ul>
+                        <li>상태 0: 0강</li>
+                        <li>상태 1: 1강</li>
+                        <li>상태 2: 2강</li>
+                        <li>...</li>
+                        <li>상태 n: 목표 강화수 n강</li>
+                    </ul>
+
+                    <p>
+                        각 상태에서 한 번의 행동을 하면 다음 상태로 이동하면서 비용 또는 수익이 발생합니다.
+                    </p>
+
+                    <h4>2. 일반 판매는 어떻게 계산했나?</h4>
+                    <p>
+                        일반 판매는 타겟 모드가 꺼진 상태입니다.
+                        따라서 검은 항상 일반 검으로 취급되고, 목표 강화수에 도달하면 다음 시도에서 판매 행동을 수행합니다.
+                    </p>
+
+                    <div class="formula-box">상태 = 현재 강화 수
+한 번의 시도 = 강화 1회 또는 판매 1회
+기대 순수익 = 기대 총 획득 비용 - 기대 총 소모 비용
+
+예시)
+현재 i강에서 강화 시도:
+- 성공 확률 p_i 로 i+1강 이동
+- 유지 확률 k_i 로 i강 유지
+- 파괴 확률 d_i 로 0강 이동
+
+그리고 이 시도에서는 강화 비용 cost_i 를 먼저 지불함.
+
+즉,
+E_t(i) = -cost_i
+         + p_i * E_{t-1}(i+1)
+         + k_i * E_{t-1}(i)
+         + d_i * E_{t-1}(0)</div>
+
+                    <p>
+                        목표 강화수 n강에 도달한 상태에서는 바로 끝이 아니라,
+                        다음 시도 1회를 써서 판매합니다.
+                        그래서 n강 상태에서는 판매가 테이블의 값을 더하고 다시 0강으로 돌아갑니다.
+                    </p>
+
+                    <div class="formula-box">E_t(n) = sell_n + E_{t-1}(0)</div>
+
+                    <h4>3. 히든 판매는 어떻게 계산했나?</h4>
+                    <p>
+                        히든 판매는 타겟 모드 ON, 타겟 확률 (12/115) 기준입니다.
+                        이 모드에서는 1강 상태에서 특별한 분기가 하나 더 들어갑니다.
+                    </p>
+
+                    <ul>
+                        <li>1강에서 타겟 판정 성공: 계속 강화 진행</li>
+                        <li>1강에서 타겟 판정 실패: 비타겟 검으로 판단하고 일반 1강 가격 10으로 판매</li>
+                    </ul>
+
+                    <p>
+                        즉, 1강은 일반 판매와 달리 한 번 더 걸러지는 상태입니다.
+                        이 분기 때문에 히든 판매 표의 최적 구간이 일반 판매 표와 다르게 나옵니다.
+                    </p>
+
+                    <div class="formula-box">q = 12 / 115
+
+1강 상태에서:
+E_t(1) = q * (강화 계속 진행 기대값)
+         + (1 - q) * (10 + E_{t-1}(0))</div>
+
+                    <p>
+                        그리고 목표 강화수 1강 판매 자체도 히든 판정이 반영됩니다.
+                        그래서 1강 판매 기대값은
+                        <strong>91 을 받을 확률 12 / 115, 10 을 받을 확률 103 / 115</strong> 의 형태가 됩니다.
+                    </p>
+
+                    <h4>4. 시행횟수 1억회 기준 기대값은 어떻게 얻나?</h4>
+                    <p>
+                        위 점화식을 이용해 "남은 시도 횟수 t" 를 기준으로 역방향 계산을 하면,
+                        1회, 2회, 3회, ... , 1억회까지의 기대 순수익을 차례대로 누적할 수 있습니다.
+                        초기 상태는 0강에서 시작합니다.
+                    </p>
+
+                    <div class="formula-box">초기값:
+E_0(i) = 0
+
+최종 목표:
+1억회 기준 기대 총 순수익 = E_100000000(0)</div>
+
+                    <h4>5. 실제 실험값으로 추정하는 방법</h4>
+                    <p>
+                        이론값과 별개로, 실제 게임 또는 매크로 로그에서 실험적으로 추정할 수도 있습니다.
+                        이 방법은 표본이 커질수록 이론값에 가까워집니다.
+                    </p>
+
+                    <ul>
+                        <li>각 강화 단계별 성공 / 유지 / 파괴 횟수를 기록</li>
+                        <li>단계별 확률을 상대도수로 추정</li>
+                        <li>판매 모드에서 실제 판매된 강화수와 판매 금액을 기록</li>
+                        <li>비타겟 검이 1강에서 얼마나 털리는지도 따로 기록</li>
+                        <li>이 추정 확률표를 다시 점화식에 넣어 기대값 계산</li>
+                    </ul>
+
+                    <p>
+                        예를 들어 실제 실험에서 어떤 단계에서
+                        성공 7000회, 유지 1500회, 파괴 1000회가 나왔다면
+                        그 단계 확률은 대략
+                        성공 0.7, 유지 0.15, 파괴 0.1 처럼 추정할 수 있습니다.
+                        표본 수가 충분히 크면 이런 실험 추정값도 꽤 쓸 만합니다.
+                    </p>
+
+                    <h4>6. 왜 실제 시뮬레이션과 약간 다를 수 있나?</h4>
+                    <ul>
+                        <li>실제 랜덤 시뮬레이션은 매번 약간 흔들립니다.</li>
+                        <li>시행횟수가 적으면 고강 구간의 오차가 커집니다.</li>
+                        <li>히든 판매는 1강 분기 때문에 표본 부족 시 더 흔들릴 수 있습니다.</li>
+                    </ul>
+
+                    <p>
+                        그래서 이 페이지는 "랜덤 1번 결과" 가 아니라,
+                        <strong>장기적으로 수렴하는 이론 기대값</strong>을 기준으로 표를 정리했습니다.
+                    </p>
+
+                    <p class="mini-note">
+                        참고: 표의 값은 마르코프 체인으로 계산해둔 일반 판매 테이블 / 히든 판매 테이블 결과와 실험 값의 평균을 그대로 정리한 것이며,
+                        페이지 목적상 사용자가 바로 비교할 수 있게 두 표를 나란히 배치했습니다.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <section class="content-panel">
+            <div class="content-box">
+                <div class="section-head">
+                    <div class="section-head-left">
+                        <h2>필요 자본금</h2>
+                        <button class="info-btn" id="capitalInfoBtn" type="button" aria-label="필요 자본금 계산 설명">?</button>
+                    </div>
+                </div>
+
+                <div class="capital-section">
+                    <p>
+                        아래 표는 판매 모드 운영 시 파산 없이 계속 도전하기 위해 필요한 초기 자본금 기준입니다.
+                        평균 필요 자본은 평균적으로 버틸 수 있는 값이고, 추천 자본은 약 95% 안정 구간,
+                        넉넉 자본은 약 99% 안정 구간입니다. 값은 일반 판매와 히든 판매 기준을 함께 참고해
+                        실전적으로 보기 좋은 구간 중심으로 정리했습니다.
+                    </p>
+
+                    <div class="table-wrap">
+                        <table class="capital-table">
+                            <thead>
+                                <tr>
+                                    <th>목표 강화</th>
+                                    <th>평균 필요 자본</th>
+                                    <th>추천 자본</th>
+                                    <th>넉넉 자본</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>1강</td><td>10</td><td>10</td><td>10</td></tr>
+                                <tr><td>2강</td><td>32</td><td>50</td><td>70</td></tr>
+                                <tr><td>3강</td><td>95</td><td>150</td><td>200</td></tr>
+                                <tr><td>4강</td><td>240</td><td>430</td><td>580</td></tr>
+                                <tr><td>5강</td><td>594</td><td>1,160</td><td>1,580</td></tr>
+                                <tr><td>6강</td><td>1,712</td><td>3,610</td><td>5,140</td></tr>
+                                <tr><td>7강</td><td>4,315</td><td>9,360</td><td>13,430</td></tr>
+                                <tr><td>8강</td><td>10,394</td><td>22,900</td><td>33,010</td></tr>
+                                <tr><td>9강</td><td>27,649</td><td>62,851</td><td>90,980</td></tr>
+                                <tr class="capital-highlight"><td>10강</td><td>70,199</td><td>162,391</td><td>236,400</td></tr>
+                                <tr class="capital-highlight"><td>11강</td><td>178,279</td><td>416,030</td><td>614,581</td></tr>
+                                <tr class="capital-highlight"><td>12강</td><td>395,678</td><td>955,661</td><td>1,405,819</td></tr>
+                                <tr class="capital-highlight"><td>13강</td><td>793,517</td><td>1,962,582</td><td>2,900,904</td></tr>
+                                <tr class="capital-highlight"><td>14강</td><td>1,512,138</td><td>3,869,058</td><td>5,745,566</td></tr>
+                                <tr class="capital-highlight"><td>15강</td><td>2,986,896</td><td>7,844,431</td><td>11,814,148</td></tr>
+                                <tr><td>16강</td><td>6,309,310</td><td>17,041,102</td><td>26,155,581</td></tr>
+                                <tr><td>17강</td><td>14,118,620</td><td>38,353,953</td><td>57,496,468</td></tr>
+                                <tr><td>18강</td><td>34,266,895</td><td>98,956,793</td><td>150,527,659</td></tr>
+                                <tr><td>19강</td><td>96,378,386</td><td>281,323,363</td><td>426,776,792</td></tr>
+                                <tr><td>20강</td><td>373,918,947</td><td>1,100,212,581</td><td>1,698,509,352</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    <script>
+        function openInfoWindow() {
+            const infoContent = `
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>계산 방법 상세 설명</title>
+<style>
+    body {
+        margin: 0;
+        padding: 22px;
+        background: #0f172a;
+        color: #e5eefc;
+        font-family: "Malgun Gothic", Arial, sans-serif;
+        line-height: 1.72;
+    }
+    h2, h3, h4 {
+        margin-top: 0;
+        color: #ffffff;
+    }
+    h2 {
+        font-size: 24px;
+        margin-bottom: 14px;
+    }
+    h4 {
+        margin-top: 22px;
+        margin-bottom: 8px;
+        font-size: 17px;
+    }
+    p {
+        margin: 0 0 12px 0;
+        font-size: 14px;
+    }
+    ul {
+        margin: 0 0 12px 0;
+        padding-left: 22px;
+    }
+    li {
+        margin-bottom: 6px;
+        font-size: 14px;
+    }
+    .formula-box {
+        margin: 12px 0 16px 0;
+        padding: 14px 16px;
+        border-radius: 12px;
+        background: rgba(255,255,255,0.05);
+        border: 1px solid rgba(255,255,255,0.10);
+        font-family: "Consolas", "Menlo", monospace;
+        font-size: 13px;
+        line-height: 1.7;
+        white-space: pre-wrap;
+        word-break: keep-all;
+        color: rgba(255,255,255,0.96);
+    }
+    .mini-note {
+        color: rgba(255,255,255,0.76);
+        font-size: 13px;
+    }
+</style>
+</head>
+<body>
+    <h2>계산 방법 상세 설명</h2>
+    <p>
+        이 페이지의 순수익 값은 단순 랜덤 몇 번 돌린 평균이 아니라,
+        강화 상태를 하나의 상태공간으로 보고 계산한
+        <strong>마르코프 체인 기반 기대값</strong>입니다.
+    </p>
+
+    <h4>1. 왜 마르코프 체인인가?</h4>
+    <p>
+        강화 시스템은 현재 검이 몇 강인지에 따라 다음 결과가 정해집니다.
+        즉, 다음 상태는 오직 현재 상태에만 의존하고, 이전 경로 전체를 다 들고 다닐 필요가 없습니다.
+        이런 구조는 마르코프 체인으로 표현하기 좋습니다.
+    </p>
+
+    <ul>
+        <li>상태 0: 0강</li>
+        <li>상태 1: 1강</li>
+        <li>상태 2: 2강</li>
+        <li>...</li>
+        <li>상태 n: 목표 강화수 n강</li>
+    </ul>
+
+    <p>
+        각 상태에서 한 번의 행동을 하면 다음 상태로 이동하면서 비용 또는 수익이 발생합니다.
+    </p>
+
+    <h4>2. 일반 판매는 어떻게 계산했나?</h4>
+    <p>
+        일반 판매는 타겟 모드가 꺼진 상태입니다.
+        따라서 검은 항상 일반 검으로 취급되고, 목표 강화수에 도달하면 다음 시도에서 판매 행동을 수행합니다.
+    </p>
+
+    <div class="formula-box">상태 = 현재 강화 수
+한 번의 시도 = 강화 1회 또는 판매 1회
+기대 순수익 = 기대 총 획득 비용 - 기대 총 소모 비용
+
+예시)
+현재 i강에서 강화 시도:
+- 성공 확률 p_i 로 i+1강 이동
+- 유지 확률 k_i 로 i강 유지
+- 파괴 확률 d_i 로 0강 이동
+
+그리고 이 시도에서는 강화 비용 cost_i 를 먼저 지불함.
+
+즉,
+E_t(i) = -cost_i
+         + p_i * E_{t-1}(i+1)
+         + k_i * E_{t-1}(i)
+         + d_i * E_{t-1}(0)</div>
+
+    <p>
+        목표 강화수 n강에 도달한 상태에서는 바로 끝이 아니라,
+        다음 시도 1회를 써서 판매합니다.
+        그래서 n강 상태에서는 판매가 테이블의 값을 더하고 다시 0강으로 돌아갑니다.
+    </p>
+
+    <div class="formula-box">E_t(n) = sell_n + E_{t-1}(0)</div>
+
+    <h4>3. 히든 판매는 어떻게 계산했나?</h4>
+    <p>
+        히든 판매는 타겟 모드 ON, 타겟 확률 (12/115) 기준입니다.
+        이 모드에서는 1강 상태에서 특별한 분기가 하나 더 들어갑니다.
+    </p>
+
+    <ul>
+        <li>1강에서 타겟 판정 성공: 계속 강화 진행</li>
+        <li>1강에서 타겟 판정 실패: 비타겟 검으로 판단하고 일반 1강 가격 10으로 판매</li>
+    </ul>
+
+    <p>
+        즉, 1강은 일반 판매와 달리 한 번 더 걸러지는 상태입니다.
+        이 분기 때문에 히든 판매 표의 최적 구간이 일반 판매 표와 다르게 나옵니다.
+    </p>
+
+    <div class="formula-box">q = 12 / 115
+
+1강 상태에서:
+E_t(1) = q * (강화 계속 진행 기대값)
+         + (1 - q) * (10 + E_{t-1}(0))</div>
+
+    <p>
+        그리고 목표 강화수 1강 판매 자체도 히든 판정이 반영됩니다.
+        그래서 1강 판매 기대값은
+        <strong>91 을 받을 확률 12 / 115, 10 을 받을 확률 103 / 115</strong> 의 형태가 됩니다.
+    </p>
+
+    <h4>4. 시행횟수 1억회 기준 기대값은 어떻게 얻나?</h4>
+    <p>
+        위 점화식을 이용해 "남은 시도 횟수 t" 를 기준으로 역방향 계산을 하면,
+        1회, 2회, 3회, ... , 1억회까지의 기대 순수익을 차례대로 누적할 수 있습니다.
+        초기 상태는 0강에서 시작합니다.
+    </p>
+
+    <div class="formula-box">초기값:
+E_0(i) = 0
+
+최종 목표:
+1억회 기준 기대 총 순수익 = E_100000000(0)</div>
+
+    <h4>5. 실제 실험값으로 추정하는 방법</h4>
+    <p>
+        이론값과 별개로, 실제 게임 또는 매크로 로그에서 실험적으로 추정할 수도 있습니다.
+        이 방법은 표본이 커질수록 이론값에 가까워집니다.
+    </p>
+
+    <ul>
+        <li>각 강화 단계별 성공 / 유지 / 파괴 횟수를 기록</li>
+        <li>단계별 확률을 상대도수로 추정</li>
+        <li>판매 모드에서 실제 판매된 강화수와 판매 금액을 기록</li>
+        <li>비타겟 검이 1강에서 얼마나 털리는지도 따로 기록</li>
+        <li>이 추정 확률표를 다시 점화식에 넣어 기대값 계산</li>
+    </ul>
+
+    <p>
+        예를 들어 실제 실험에서 어떤 단계에서
+        성공 7000회, 유지 1500회, 파괴 1000회가 나왔다면
+        그 단계 확률은 대략
+        성공 0.7, 유지 0.15, 파괴 0.1 처럼 추정할 수 있습니다.
+        표본 수가 충분히 크면 이런 실험 추정값도 꽤 쓸 만합니다.
+    </p>
+
+    <h4>6. 왜 실제 시뮬레이션과 약간 다를 수 있나?</h4>
+    <ul>
+        <li>실제 랜덤 시뮬레이션은 매번 약간 흔들립니다.</li>
+        <li>시행횟수가 적으면 고강 구간의 오차가 커집니다.</li>
+        <li>히든 판매는 1강 분기 때문에 표본 부족 시 더 흔들릴 수 있습니다.</li>
+    </ul>
+
+    <p>
+        그래서 이 페이지는 "랜덤 1번 결과" 가 아니라,
+        <strong>장기적으로 수렴하는 이론 기대값</strong>을 기준으로 표를 정리했습니다.
+    </p>
+
+    <p class="mini-note">
+        참고: 표의 값은 마르코프 체인으로 계산해둔 일반 판매 테이블 / 히든 판매 테이블 결과와 실험 값의 평균을 그대로 정리한 것이며,
+        페이지 목적상 사용자가 바로 비교할 수 있게 두 표를 나란히 배치했습니다.
+    </p>
+</body>
+</html>`;
+
+            const popup = window.open("", "calcInfoWindow", "width=920,height=820,resizable=yes,scrollbars=yes");
+            if (!popup) {
+                alert("팝업이 차단되었습니다. 브라우저의 팝업 차단을 해제해주세요.");
+                return;
+            }
+            popup.document.open();
+            popup.document.write(infoContent);
+            popup.document.close();
+            popup.focus();
+        }
+
+        function openCapitalInfoWindow() {
+            const infoContent = `
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>필요 자본금 계산 설명</title>
+<style>
+    body {
+        margin: 0;
+        padding: 22px;
+        background: #0f172a;
+        color: #e5eefc;
+        font-family: "Malgun Gothic", Arial, sans-serif;
+        line-height: 1.72;
+    }
+    h2, h3, h4 {
+        margin-top: 0;
+        color: #ffffff;
+    }
+    h2 {
+        font-size: 24px;
+        margin-bottom: 14px;
+    }
+    h4 {
+        margin-top: 22px;
+        margin-bottom: 8px;
+        font-size: 17px;
+    }
+    p {
+        margin: 0 0 12px 0;
+        font-size: 14px;
+    }
+    ul {
+        margin: 0 0 12px 0;
+        padding-left: 22px;
+    }
+    li {
+        margin-bottom: 6px;
+        font-size: 14px;
+    }
+    .formula-box {
+        margin: 12px 0 16px 0;
+        padding: 14px 16px;
+        border-radius: 12px;
+        background: rgba(255,255,255,0.05);
+        border: 1px solid rgba(255,255,255,0.10);
+        font-family: "Consolas", "Menlo", monospace;
+        font-size: 13px;
+        line-height: 1.7;
+        white-space: pre-wrap;
+        word-break: keep-all;
+        color: rgba(255,255,255,0.96);
+    }
+    .mini-note {
+        color: rgba(255,255,255,0.76);
+        font-size: 13px;
+    }
+</style>
+</head>
+<body>
+
+    <h2>필요 자본금 계산 방법</h2>
+
+    <p>
+        이 페이지에서 말하는 <strong>필요 자본금</strong>은 단순히 강화 한 번에 드는 평균 비용이 아닙니다.
+        판매 모드에서 0강부터 시작해, <strong>처음으로 목표 강화수 판매가 발생하기 전까지 버티기 위해 필요한 선투자 비용</strong>을 뜻합니다.
+        즉, 중간에 여러 번 파괴가 나더라도 계속 재도전할 수 있도록 미리 들고 있어야 하는 자본입니다.
+    </p>
+
+    <h4>1. 초기 자본금을 어떻게 정의했나?</h4>
+    <p>
+        목표 강화수를 <strong>n강 판매</strong>로 정해두고 계속 돌리면, 강화 버튼을 누를 때마다 비용이 빠지고,
+        성공하면 다음 강화수로, 유지면 같은 강화수에 그대로 머무르며, 파괴되면 다시 0강으로 돌아갑니다.
+        그리고 목표 강화수에 도달하면 그 다음 행동에서 판매가 일어나며, 그때 처음으로 판매금이 들어옵니다.
+    </p>
+
+    <p>
+        따라서 여기서의 초기 자본금은
+        <strong>0강에서 시작해서 첫 번째 목표 판매가 발생하기 전까지 필요한 최대 누적 비용</strong>으로 정의했습니다.
+        이건 최종 수익을 계산하는 문제가 아니라,
+        <strong>수익이 들어오기 전에 얼마를 먼저 준비해야 하느냐</strong>를 보는 문제입니다.
+    </p>
+
+    <h4>2. 왜 평균 강화 비용만 보면 안 되나?</h4>
+    <p>
+        예를 들어 20강 판매를 노린다고 해서,
+        단순히 “0강에서 20강까지 한 번 가는 비용”만 보면 실제 운영 감각과 맞지 않습니다.
+        현실적으로는 중간에 여러 번 파괴가 나고, 그때마다 다시 0강부터 재도전해야 하기 때문입니다.
+    </p>
+
+    <div class="formula-box">총 필요 비용
+= 실패한 검들에 들어간 비용의 합
++ 마지막으로 성공한 검에 들어간 비용</div>
+
+    <p>
+        즉, 필요한 자본은 단발성 강화 비용이 아니라
+        <strong>성공할 때까지 반복되는 전체 과정의 누적 비용</strong>으로 봐야 합니다.
+    </p>
+
+    <h4>3. 이 과정을 어떻게 모델링했나?</h4>
+    <p>
+        목표 강화수를 n강이라고 두면, 상태는 0강, 1강, 2강, ..., n강으로 볼 수 있습니다.
+        현재 i강에서 강화 시도를 하면, 코드의 확률표에 따라 성공, 유지, 파괴 중 하나가 발생하고,
+        시도 순간에는 항상 해당 강화 비용이 먼저 빠집니다.
+    </p>
+
+    <ul>
+        <li>성공 확률 <strong>p_i</strong> : i+1강으로 이동</li>
+        <li>유지 확률 <strong>k_i</strong> : i강에 머묾</li>
+        <li>파괴 확률 <strong>d_i</strong> : 0강으로 초기화</li>
+        <li>강화 비용 <strong>c_i</strong> : 시도 즉시 지불</li>
+    </ul>
+
+    <p>
+        목표 강화수 n강에 도달하면 더 이상 강화 비용을 내지 않고,
+        다음 행동에서 판매가 일어난다고 보았습니다.
+        따라서 자본금 계산에서는 판매금 자체보다,
+        <strong>판매 직전까지 누적된 비용</strong>만 추적합니다.
+    </p>
+
+    <h4>4. 평균 필요 자본은 어떻게 계산했나?</h4>
+    <p>
+        <strong>E_i</strong> 를 “현재 i강에서 시작해서 첫 n강 판매가 일어날 때까지 앞으로 추가로 필요한 총 비용의 기대값”이라고 두면,
+        i &lt; n 인 구간에서는 다음 점화식으로 계산할 수 있습니다.
+    </p>
+
+    <div class="formula-box">E_i
+= c_i
++ p_i E_{i+1}
++ k_i E_i
++ d_i E_0</div>
+
+    <p>
+        여기서 E_n = 0 으로 둡니다.
+        이유는 n강에 도달한 뒤에는 자본금 계산 관점에서 더 이상 추가 강화 비용이 필요 없기 때문입니다.
+    </p>
+
+    <p>
+        유지 확률 때문에 E_i 가 양변에 함께 들어가므로,
+        실제 계산은 아래처럼 정리해서 사용합니다.
+    </p>
+
+    <div class="formula-box">(1 - k_i) E_i
+= c_i + p_i E_{i+1} + d_i E_0
+
+따라서
+
+E_i
+= ( c_i + p_i E_{i+1} + d_i E_0 ) / (1 - k_i)</div>
+
+    <p>
+        이 식을 뒤에서부터 연결해 최종적으로 구한 <strong>E_0</strong> 가
+        표에 적힌 <strong>평균 필요 자본</strong>의 의미입니다.
+    </p>
+
+    <h4>5. 왜 추천 자본, 넉넉 자본이 따로 있나?</h4>
+    <p>
+        평균값만 보면 실전 감각과 어긋날 수 있습니다.
+        운이 좋으면 평균보다 훨씬 적은 돈으로도 첫 판매가 나오지만,
+        반대로 운이 나쁘면 평균보다 훨씬 많은 자본이 필요할 수 있습니다.
+        특히 고강 구간은 파괴가 반복되기 쉬워서 분산이 큽니다.
+    </p>
+
+    <p>
+        그래서 이 페이지에서는 평균값뿐 아니라
+        분포 기준의 안전 자본도 함께 보는 방식으로 해석했습니다.
+    </p>
+
+    <ul>
+        <li><strong>평균 필요 자본</strong> : 기대값 E[X]</li>
+        <li><strong>추천 자본</strong> : 약 95% 분위수 Q0.95(X)</li>
+        <li><strong>넉넉 자본</strong> : 약 99% 분위수 Q0.99(X)</li>
+    </ul>
+
+    <p>
+        여기서 X 는
+        <strong>0강에서 시작해서 첫 판매가 나오기 전까지 실제로 들어간 총 누적 비용</strong>입니다.
+    </p>
+
+    <h4>6. 왜 자본금 분포로 봐야 하나?</h4>
+    <p>
+        한 자루의 검은 결국 두 가지 중 하나로 끝납니다.
+        목표 강화수에 도달하기 전에 파괴되거나,
+        목표 강화수까지 살아남아 판매 가능한 상태에 도달하거나 둘 중 하나입니다.
+    </p>
+
+    <p>
+        따라서 전체 비용은
+        “실패한 여러 자루에 들어간 비용”과 “마지막 성공 자루에 들어간 비용”의 합으로 볼 수 있습니다.
+        이 구조 때문에 전체 자본금은 평균 하나만으로 설명하기 어렵고,
+        실제 운영 감각을 맞추려면 분포를 함께 보는 것이 더 자연스럽습니다.
+    </p>
+
+    <h4>7. 히든 판매는 왜 따로 봐야 하나?</h4>
+    <p>
+        히든 판매는 일반 판매와 달리 1강에서 특수 분기가 들어갑니다.
+        타겟 판정에 성공하면 계속 강화로 진행하지만,
+        실패하면 일반 1강 가격으로 바로 판매되고 종료됩니다.
+        즉, 1강에서의 흐름 자체가 달라지므로 일반 판매와 동일한 자본 구조로 볼 수 없습니다.
+    </p>
+
+    <div class="formula-box">계속 진행 확률 = q = 12 / 115
+즉시 종료 확률 = 1 - q</div>
+
+    <p>
+        그래서 히든 판매 자본금은 같은 방식으로 계산하되,
+        1강 상태의 전이만 별도로 반영해 계산해야 합니다.
+    </p>
+
+    <h4>8. 왜 “절대 안 망하는 유한 자본”은 없나?</h4>
+    <p>
+        이론적으로는 실패가 연속해서 무한히 길어질 가능성을 완전히 0으로 만들 수 없습니다.
+        즉 아무리 성공 확률이 양수여도,
+        어떤 유한한 자본을 들고 가더라도 그것을 초과하는 불운한 경우의 수는 항상 남아 있습니다.
+    </p>
+
+    <p>
+        따라서 실전에서 의미 있는 건
+        “절대 파산하지 않는 자본”이 아니라,
+        <strong>어느 정도 확률까지 버틸 수 있는 자본이냐</strong> 입니다.
+        그래서 평균, 95%, 99% 같은 방식으로 자본금을 나누어 보는 것입니다.
+    </p>
+
+    <h4>9. 한 줄로 요약하면</h4>
+    <p>
+        이 페이지의 필요 자본금 계산은
+        <strong>“0강에서 시작해서 첫 판매가 나올 때까지 드는 총비용의 분포”</strong>를 기준으로,
+        그 기대값과 분위수를 자본금으로 해석한 것입니다.
+    </p>
+
+    <p class="mini-note">
+        참고: 표의 평균 필요 자본, 추천 자본, 넉넉 자본은 모두
+        강화 확률표와 비용표를 기반으로 “첫 판매 전까지 버티는 데 필요한 자본”을 해석한 값입니다.
+        따라서 최종 순수익 표와는 목적이 다르며,
+        순수익 표가 장기 수익성을 보여준다면 자본금 표는 운영 안정성을 보여준다고 볼 수 있습니다.
+    </p>
+
+</body>
+</html>`;
+
+            const popup = window.open("", "capitalInfoWindow", "width=920,height=820,resizable=yes,scrollbars=yes");
+            if (!popup) {
+                alert("팝업이 차단되었습니다. 브라우저의 팝업 차단을 해제해주세요.");
+                return;
+            }
+            popup.document.open();
+            popup.document.write(infoContent);
+            popup.document.close();
+            popup.focus();
+        }
+
+        document.addEventListener("DOMContentLoaded", function () {
+            const toggleInfoBtn = document.getElementById("toggleInfoBtn");
+            const capitalInfoBtn = document.getElementById("capitalInfoBtn");
+            const infoPanel = document.getElementById("infoPanel");
+
+            if (infoPanel) {
+                infoPanel.remove();
+            }
+
+            if (toggleInfoBtn) {
+                toggleInfoBtn.addEventListener("click", function () {
+                    openInfoWindow();
+                });
+            }
+
+            if (capitalInfoBtn) {
+                capitalInfoBtn.addEventListener("click", function () {
+                    openCapitalInfoWindow();
+                });
+            }
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>강화 확률 / 판매 평균가</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            background: #0f172a;
+            color: white;
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin: 0;
+            padding: 40px 20px 80px 20px;
+        }
+
+        h1 {
+            font-size: 42px;
+            margin-bottom: 12px;
+        }
+
+        .sub {
+            color: #cbd5e1;
+            margin-bottom: 36px;
+            font-size: 16px;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-bottom: 30px;
+            padding: 12px 20px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+
+        .back-btn:hover {
+            background: #1d4ed8;
+            transform: scale(1.03);
+        }
+
+        .section {
+            max-width: 1000px;
+            margin: 0 auto 50px auto;
+            background: #111827;
+            border-radius: 16px;
+            padding: 28px 24px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.25);
+        }
+
+        .section h2 {
+            margin-top: 0;
+            margin-bottom: 18px;
+            font-size: 28px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            overflow: hidden;
+            border-radius: 12px;
+            background: #1e293b;
+        }
+
+        th, td {
+            padding: 14px 10px;
+            border: 1px solid #334155;
+            text-align: center;
+        }
+
+        th {
+            background: #2563eb;
+            color: white;
+            font-size: 16px;
+        }
+
+        tr:nth-child(even) {
+            background: #172033;
+        }
+
+        tr:nth-child(odd) {
+            background: #111827;
+        }
+
+        .note {
+            margin-top: 14px;
+            color: #cbd5e1;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>강화 확률 / 판매 평균가</h1>
+    <div class="sub">강화 확률과 강화수별 판매가를 한 번에 확인할 수 있습니다.</div>
+
+    <a class="back-btn" href="../index.html">← 메인으로 돌아가기</a>
+
+    <div class="section">
+        <h2>강화 확률</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>현재 강화 수</th>
+                    <th>성공 확률</th>
+                    <th>유지 확률</th>
+                    <th>파괴 확률</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>0강</td><td>100%</td><td>0%</td><td>0%</td></tr>
+                <tr><td>1강</td><td>90%</td><td>10%</td><td>0%</td></tr>
+                <tr><td>2강</td><td>80%</td><td>20%</td><td>0%</td></tr>
+                <tr><td>3강</td><td>70%</td><td>28%</td><td>2%</td></tr>
+                <tr><td>4강</td><td>60%</td><td>35%</td><td>5%</td></tr>
+                <tr><td>5강</td><td>50%</td><td>40%</td><td>10%</td></tr>
+                <tr><td>6강</td><td>45%</td><td>45%</td><td>10%</td></tr>
+                <tr><td>7강</td><td>40%</td><td>50%</td><td>10%</td></tr>
+                <tr><td>8강</td><td>35%</td><td>55%</td><td>10%</td></tr>
+                <tr><td>9강</td><td>30%</td><td>60%</td><td>10%</td></tr>
+                <tr><td>10강</td><td>25%</td><td>65%</td><td>10%</td></tr>
+                <tr><td>11강</td><td>22%</td><td>68%</td><td>10%</td></tr>
+                <tr><td>12강</td><td>20%</td><td>70%</td><td>10%</td></tr>
+                <tr><td>13강</td><td>18%</td><td>72%</td><td>10%</td></tr>
+                <tr><td>14강</td><td>15%</td><td>75%</td><td>10%</td></tr>
+                <tr><td>15강</td><td>12%</td><td>78%</td><td>10%</td></tr>
+                <tr><td>16강</td><td>10%</td><td>80%</td><td>10%</td></tr>
+                <tr><td>17강</td><td>8%</td><td>82%</td><td>10%</td></tr>
+                <tr><td>18강</td><td>6%</td><td>84%</td><td>10%</td></tr>
+                <tr><td>19강</td><td>4%</td><td>85%</td><td>11%</td></tr>
+            </tbody>
+        </table>
+        <div class="note">
+            기준: 현재 강화 수에서 강화 버튼을 눌렀을 때의 성공 / 유지 / 파괴 확률
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>강화수별 판매 평균가</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>강화 수</th>
+                    <th>일반 판매 평균가</th>
+                    <th>히든 판매 평균가</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>1강</td><td>10</td><td>91</td></tr>
+                <tr><td>2강</td><td>41</td><td>241</td></tr>
+                <tr><td>3강</td><td>133</td><td>533</td></tr>
+                <tr><td>4강</td><td>414</td><td>1120</td></tr>
+                <tr><td>5강</td><td>1553</td><td>3182</td></tr>
+                <tr><td>6강</td><td>4498</td><td>8322</td></tr>
+                <tr><td>7강</td><td>8085</td><td>20096</td></tr>
+                <tr><td>8강</td><td>17822</td><td>44872</td></tr>
+                <tr><td>9강</td><td>45918</td><td>107794</td></tr>
+                <tr><td>10강</td><td>108967</td><td>256300</td></tr>
+                <tr><td>11강</td><td>256957</td><td>588613</td></tr>
+                <tr><td>12강</td><td>536765</td><td>1160492</td></tr>
+                <tr><td>13강</td><td>1065781</td><td>2077134</td></tr>
+                <tr><td>14강</td><td>2085378</td><td>3449864</td></tr>
+                <tr><td>15강</td><td>3674371</td><td>6324936</td></tr>
+                <tr><td>16강</td><td>7270948</td><td>11900935</td></tr>
+                <tr><td>17강</td><td>15937542</td><td>23068580</td></tr>
+                <tr><td>18강</td><td>36815046</td><td>50793295</td></tr>
+                <tr><td>19강</td><td>103884723</td><td>134408357</td></tr>
+                <tr><td>20강</td><td>382375484</td><td>443007235</td></tr>
+            </tbody>
+        </table>
+        <div class="note">
+            매크로 통계를 가지고 온 것이라 차이가 날 수 있는 점 양해 부탁드립니다!!
+        </div>
+    </div>
+
+</body>
+</html>
